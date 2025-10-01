@@ -7,6 +7,7 @@ import Projects from "./_components/Projects";
 import data from "./_data/data";
 import Services from "./_components/Services";
 import { Inter, Roboto_Mono } from "next/font/google";
+import ReactLenis from "lenis/react";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -19,21 +20,30 @@ const robotoMono = Roboto_Mono({
 });
 
 export default function page() {
-  const heroData = data.heroData;
+  // fonts
   const interFontClassName = inter.className;
   const robotoMonoFontClassName = robotoMono.className;
 
+  // data
+  const heroData = data.heroData;
+  const servicesData = data.services;
+  const aboutData = data.aboutData;
+
   return (
     <>
+      <ReactLenis root />
       {/* <LoadingWrapper /> */}
+
       <Hero
         heroData={heroData}
         sansFont={interFontClassName}
         monoFont={robotoMonoFontClassName}
       />
-      <About />
-      <Services />
+      <About aboutData={aboutData} />
+      <Services servicesData={servicesData} />
+
       <Experience />
+
       <Projects />
       <Contact />
     </>

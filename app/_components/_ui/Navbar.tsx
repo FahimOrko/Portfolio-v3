@@ -130,10 +130,10 @@ export default function Navbar({ navlinks, socials }: NavProps) {
 
         <div
           ref={contactRef}
-          className="flex flex-col flex-wrap justify-between gap-8 md:flex-row"
+          className="flex flex-col flex-wrap justify-between gap-8 md:flex-row pr-8"
         >
           <div className="font-bold text-text-secondary">
-            <p className="subheading tracking-tight text-accent-500/60">
+            <p className="subheading tracking-tight text-accent-500/50">
               E-mail
             </p>
             <p className="body-text lowercase text-pretty">
@@ -153,10 +153,10 @@ export default function Navbar({ navlinks, socials }: NavProps) {
           </div>
 
           <div className="font-bold text-text-secondary">
-            <p className="subheading tracking-tight text-accent-500/60">
+            <p className="subheading tracking-tight text-accent-500/50 pb-1">
               Socials
             </p>
-            <div className="flex flex-col flex-wrap md:flex-row gap-x-2">
+            <div className="flex flex-col flex-wrap">
               {socials.map((social, idx) => (
                 <OutsideLinksButton key={idx} href={social.href}>
                   {` ${social.name} `}
@@ -177,17 +177,17 @@ export default function Navbar({ navlinks, socials }: NavProps) {
       {/* --------------------------------------------- */}
       {/* Animated Hamburger menu Start */}
       <div
-        style={{ backgroundImage: "var(--gradient-accent-1)" }}
-        className="fixed z-40 flex flex-col items-center justify-center gap-2 transition-all duration-300 rounded-full cursor-pointer w-12 h-12 md:w-16 md:h-16 top-10 right-10 md:top-10 md:right-10 select-none"
+        // style={{ backgroundImage: "var(--gradient-accent-1)" }}
+        className="fixed z-40 flex flex-col items-center justify-center gap-2 transition-all duration-300 rounded-full cursor-pointer w-10 h-12 md:w-14 md:h-16 top-8 right-6 md:top-10 md:right-10 select-none bg-black/60 border-2 md:border-4 border-accent-500/90"
         onClick={toggleMenu}
       >
         <span
           ref={topRef}
-          className="block w-10 h-1 bg-accent-200 not-only:rounded-full"
+          className="block w-6 md:w-8 h-0.5 md:h-1 bg-accent-500/90 rounded-full"
         />
         <span
           ref={bottomRef}
-          className="block w-10 h-1 bg-accent-200 not-only:rounded-full"
+          className="block w-6 md:w-8 h-0.5 md:h-1 bg-accent-500/90 rounded-full"
         />
       </div>
 
