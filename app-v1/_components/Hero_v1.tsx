@@ -1,6 +1,6 @@
 "use client";
 
-import { HeroData } from "@/app/_data/data";
+import { HeroData } from "@/app-v1/_data/data";
 import HeroText from "./_ui/HeroText";
 import Image from "next/image";
 import { useGSAP } from "@gsap/react";

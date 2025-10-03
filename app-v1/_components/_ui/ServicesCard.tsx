@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ServicesData } from "@/app/_data/data";
+import { ServicesData } from "@/app-v1/_data/data";
 import { AnimatedTextLines } from "./AnimatedTextLines";
 import { AnimatedHeaderText } from "./AnimatedHeaderText";
 

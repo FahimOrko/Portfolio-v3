@@ -1,50 +1,31 @@
+import { Barlow_Condensed } from "next/font/google";
 import About from "./_components/About";
 import Contact from "./_components/Contact";
 import Experience from "./_components/Experience";
-import Hero from "./_components/Hero";
-import LoadingWrapper from "./_components/_ui/LoadingWrapper";
 import Projects from "./_components/Projects";
 import data from "./_data/data";
-import Services from "./_components/Services";
-import { Inter, Roboto_Mono } from "next/font/google";
-import ReactLenis from "lenis/react";
+import Hero from "./_components/Hero";
 
-const inter = Inter({
+const barlowCondensed = Barlow_Condensed({
   subsets: ["latin"],
-  display: "swap",
-});
-
-const robotoMono = Roboto_Mono({
-  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
   display: "swap",
 });
 
 export default function page() {
   // fonts
-  const interFontClassName = inter.className;
-  const robotoMonoFontClassName = robotoMono.className;
+  const barlowCondensedClassname = barlowCondensed.className;
 
   // data
   const heroData = data.heroData;
-  const servicesData = data.services;
   const aboutData = data.aboutData;
 
   return (
     <>
-      <ReactLenis root />
-      {/* <LoadingWrapper /> */}
-
-      <Hero
-        heroData={heroData}
-        sansFont={interFontClassName}
-        monoFont={robotoMonoFontClassName}
-      />
-      <About aboutData={aboutData} />
-      <Services servicesData={servicesData} />
-
-      <Experience />
-
+      {/* <Hero />
+      <About /> */}
       <Projects />
+      <Experience />
       <Contact />
     </>
   );
