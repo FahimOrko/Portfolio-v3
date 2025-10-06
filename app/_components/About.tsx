@@ -205,7 +205,7 @@ export default function About({ aboutData }: AboutProps) {
         </div>
         <div className="mask-nothing-inside p-responsive-lr p-responsive-tb m-responsive-t tracking-wide">
           <TextReveal
-            stagger={0.06}
+            stagger={0.04}
             type={"words"}
             delay={0}
             animateOnScroll={true}
@@ -215,8 +215,8 @@ export default function About({ aboutData }: AboutProps) {
               user experiences on the Front end. I love taking ideas from
               concept turning them into reality & build interfaces that not only
               work well but feel{" "}
-              <span className="text-stone-500 font-semibold">smooth</span>,{" "}
-              <span className="text-stone-500 font-semibold">fast</span>, and{" "}
+              <span className="text-stone-500 font-semibold">smooth,</span>{" "}
+              <span className="text-stone-500 font-semibold">fast</span> and{" "}
               <span className="text-stone-500 font-semibold">meaningful </span>
               to users
             </p>

@@ -8,7 +8,7 @@ import Hero from "./_components/Hero";
 
 const barlowCondensed = Barlow_Condensed({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["500", "600", "700", "800", "900"],
   display: "swap",
 });
 
@@ -17,15 +17,18 @@ export default function page() {
   const barlowCondensedClassname = barlowCondensed.className;
 
   // data
-  const heroData = data.heroData;
-  const aboutData = data.aboutData;
+  const projects = data.projects;
+  const exp = data.experience;
 
   return (
     <>
       {/* <Hero />
       <About /> */}
-      <Projects />
-      <Experience />
+      {/* <Projects
+        barlowCondensedClassname={barlowCondensedClassname}
+        projects={projects}
+      /> */}
+      <Experience expData={exp} />
       <Contact />
     </>
   );

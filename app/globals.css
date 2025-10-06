@@ -31,53 +31,6 @@
   --color-text-primary: #e5e5e5; /* light gray for readable text */
   --color-text-secondary: #bcb8b8; /* muted gray for secondary info */
   --color-text-light: #ffffff; /* pure white for headings or highlights */
-
-  --gradient-accent-1: linear-gradient(
-    135deg,
-    #7f1d1d 0%,
-    /* accent-900 */ #991b1b 30%,
-    /* accent-800 */ #450a0a 100% /* accent-950 */
-  );
-
-  --gradient-accent-2: linear-gradient(
-    145deg,
-    #b91c1c 0%,
-    /* accent-700 */ #7f1d1d 40%,
-    /* accent-900 */ #0a0a0a 100% /* primary-900 (near-black) */
-  );
-
-  --gradient-accent-3: radial-gradient(
-    circle at center,
-    #dc2626 0%,
-    /* accent-600 (bright red center) */ #7f1d1d 40%,
-    /* accent-900 */ #000000 90% /* pure black edges */
-  );
-
-  --gradient-black-radial-top: radial-gradient(
-    circle at top,
-    #000000 0%,
-    #0a0a0a 40%,
-    #450a0a 70%,
-    #7f1d1d 60%,
-    #450a0a 70%
-  );
-
-  --gradient-black-radial-bottom: radial-gradient(
-    circle at bottom,
-    #000000 0%,
-    #0a0a0a 40%,
-    #450a0a 70%,
-    #7f1d1d 84%,
-    #0a0a0a 100%
-  );
-
-  --gradient-black-radial-middle: radial-gradient(
-    circle at center,
-    #0a0a0a 0%,
-    #450a0a 40%,
-    #7f1d1d 70%,
-    #0a0a0a 100%
-  );
 }
 
 @theme {
@@ -123,6 +76,7 @@
   }
 
   .mask-fill {
+    clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
   }
 
   /* clip path  end */
@@ -178,11 +132,19 @@
   }
 
   .body-text {
-    @apply text-base md:text-lg lg:text-xl;
+    @apply text-base md:text-lg lg:text-xl xl:text-2xl 3xl:text-4xl;
   }
 
   .body-text-2 {
-    @apply text-sm md:text-base lg:text-lg xl:text-xl;
+    @apply text-sm md:text-base lg:text-lg xl:text-xl 3xl:text-3xl;
+  }
+
+  .body-text-3 {
+    @apply text-[9px] sm:text-xs md:text-xl xl:text-3xl 3xl:text-5xl font-light text-stone-300;
+  }
+
+  .body-text-header {
+    @apply text-[10px] sm:text-sm md:text-2xl xl:text-4xl 3xl:text-5xl text-stone-500;
   }
 
   /* text ultils end*/
@@ -220,6 +182,10 @@
     @apply px-4 py-3 sm:px-6 sm:py-4.5 md:px-8 md:py-6 lg:px-10 lg:py-8;
   }
 
+  .p-responsive-small {
+    @apply px-2 py-1 sm:px-3 sm:py-1.5 md:px-4 md:py-3 lg:px-5 lg:py-4;
+  }
+
   .p-responsive-tb {
     @apply py-2 sm:py-3.5 md:py-5 lg:pb-7.5;
   }
@@ -230,6 +196,14 @@
 
   .p-responsive-lr {
     @apply px-4 sm:px-6 md:px-8 lg:px-10;
+  }
+
+  .p-responsive-lr-small {
+    @apply px-1 sm:px-1.5 md:px-2 lg:px-2.5;
+  }
+
+  .p-responsive-lr-small-v2 {
+    @apply px-2 sm:px-2.5 md:px-3 lg:px-3.5;
   }
 
   .m-responsive {

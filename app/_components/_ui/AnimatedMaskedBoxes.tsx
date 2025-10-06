@@ -1,9 +1,11 @@
-"use clinet";
+"use client";
 
 import { useGSAP } from "@gsap/react";
-import gsap, { random } from "gsap";
+import gsap from "gsap";
 import { ScrollTrigger } from "gsap/all";
 import { ReactNode, useRef } from "react";
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface AnimatedMaskedBoxesProps {
   children: ReactNode;
@@ -17,25 +19,33 @@ export const AnimatedMaskedBoxes = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
 
-  useGSAP(() => {
-    if (!containerRef.current) return;
+  useGSAP(
+    () => {
+      if (!containerRef.current || !boxRef.current) return;
 
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: containerRef.current,
-        start: "top 90%",
-        end: "bottom center",
-        scrub: true,
-      },
-    });
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: "top 90%",
+          end: "bottom center",
+          scrub: true,
+        },
+      });
 
-    tl.to(boxRef.current, {
-      xPercent: 100,
-      duration: 1,
-      ease: "power3.out",
-      borderRadius: "random(30, 100%)",
-    });
-  }, []);
+      tl.to(boxRef.current, {
+        xPercent: 100,
+        duration: 1,
+        ease: "power3.out",
+        borderRadius: "random(30%, 100%)",
+      });
+
+      return () => {
+        tl.kill();
+        tl.scrollTrigger?.kill();
+      };
+    },
+    { scope: containerRef }
+  );
 
   return (
     <div

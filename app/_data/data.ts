@@ -3,21 +3,26 @@ export interface Socials {
   href: string;
 }
 
-export interface HeroData {
-  name: string;
-  title: string;
-  aboutText: string;
-  location: string;
-}
-
-export interface ServicesData {
-  title: string;
-  description: string;
-  image: string;
-}
-
 export interface AboutData {
   data: string;
+}
+
+export interface Project {
+  id: number;
+  title: string;
+  description: string[];
+  tech: string[];
+  links?: {
+    demo?: string;
+    docs?: string;
+  };
+}
+
+export interface ExperienceItem {
+  time: string;
+  title: string;
+  description: string;
+  image?: string;
 }
 
 export type Navlinks = string[];
@@ -25,13 +30,14 @@ export type Navlinks = string[];
 interface Data {
   navlinks: Navlinks;
   socials: Socials[];
-  heroData: HeroData;
-  services: ServicesData[];
   aboutData: AboutData;
+  projects: Project[];
+  experience: ExperienceItem[];
 }
 
 const data: Data = {
-  navlinks: ["home", "about", "services", "experience", "projects", "contact"],
+  navlinks: ["home", "about", "experience", "projects", "contact"],
+
   socials: [
     { name: "Github", href: "https://github.com/FahimOrko" },
     {
@@ -39,46 +45,102 @@ const data: Data = {
       href: "https://www.linkedin.com/in/fahim-abrar-orko-2a211524a/",
     },
   ],
-  heroData: {
-    name: "Fahim Orko",
-    title: "Full-Stack Web Developer",
-    location: "Kokkola, Finland",
-    aboutText:
-      "I help build user-friendly full-stack apps with \n TypeScript | Next.js | Node.js",
-  },
+
   aboutData: {
-    data: "I’m Fahim Abrar Orko \nFull-Stack Web Developer \nBased in Finland \nA final year IT student\nI craft user-friendly digital experiences with \nTypeScript | Next.js | Node.js",
+    data: `Hi! I'm Fahim Abrar Orko 👋
+A full-stack developer and final-year IT student based in Finland.
+I love turning ideas into clean, fast, and meaningful digital experiences, with a growing focus on building intuitive front-end interfaces.`,
   },
-  services: [
+
+  projects: [
     {
-      title: "Strategy & Planning",
-      description: `You get more than code —> you get a growth plan \nBusiness goals translate into clear technical steps \nThe result - scalable solutions that cut costs and position you for long-term success`,
-      image: "bookBg.svg",
+      id: 1,
+      title: "The Blue Oasis",
+      description: [
+        "Blue Oasis is a cabin booking website designed to make finding your next getaway simple and stress free. You can browse cozy cabins, check their real-time availability, and book your stay all in one smooth flow.",
+        "The site is built with Next.js, Tailwind CSS, Supabase, and NextAuth, giving it a modern, secure, and fast foundation. Once you log in, you can pick available dates, confirm your booking, and manage everything from your personal dashboard.",
+        "This is a demo project, so there’s no payment system yet, and Google login is restricted but if you’d like to try it out, just reach out and I’ll give you access. The project code is currently private.",
+      ],
+      tech: ["Next.js", "NextAuth", "Supabase", "Tailwind CSS"],
+      links: {
+        demo: "https://the-blue-oasis-lovat.vercel.app/",
+      },
     },
     {
-      title: "Design",
-      description: `Design drives first impressions and lasting engagement \nI craft clean, user-centered interfaces tailored to your audience \nYour brand feels stronger, and your product becomes —> easier —> and more enjoyable —> to use`,
-      image: "designBg.svg",
+      id: 0,
+      title: "TrackFinn",
+      description: [
+        "TrackFinn is a real-time train tracker that lets you follow trains running across Finland all on an interactive live map. Whether you're planning a trip or just curious, you can see exactly where trains are and what they're up to.",
+        "Looking for a specific train? Just type in its number, type, or departure date, and you’ll get real-time details like its current location and status, updated as it moves.",
+        "The site is built with React, Tailwind CSS, React Router, React Query, Mapbox GL JS, and Framer Motion to keep everything fast, smooth, and easy to use.",
+      ],
+      tech: [
+        "React",
+        "Tailwind CSS",
+        "React Router",
+        "React Query",
+        "Formik",
+        "Yup",
+        "Mapbox GL JS",
+        "Vite",
+        "Framer Motion",
+      ],
+      links: {
+        demo: "https://track-finn.vercel.app/",
+        docs: "https://github.com/FahimOrko/TrackFinn",
+      },
+    },
+  ],
+
+  experience: [
+    {
+      time: "2020",
+      title: "High School Graduation",
+      description:
+        "Completed high school and took the first step toward a career in tech, curious about programming and problem-solving",
+      image: "",
     },
     {
-      title: "Development",
-      description: `Code that grows with you, not against you \nResponsive UIs delight users, while secure APIs power your business \nYour ideas transform into reliable, production-ready applications —> faster and smoother`,
-      image: "developBg.svg",
+      time: "2021 – 2022",
+      title: "BRAC University, Bangladesh",
+      description:
+        "Started my IT studies at BRAC University, building a solid foundation in programming, web development, and software engineering principles",
+      image: "",
     },
     {
-      title: "Architecture",
-      description: `Strong foundations prevent expensive rework later \nFrom simple apps to full ecosystems, I design for clarity and scalability \nYou gain a roadmap that ensures your product stays stable as it grows`,
-      image: "archiBg.svg",
+      time: "Aug 2022",
+      title: "Accepted to Centria UAS",
+      description:
+        "Received an offer from Centria University of Applied Sciences in Finland and decided to transfer, aiming to explore new opportunities and experiences abroad",
+      image: "",
     },
     {
-      title: "Testing & Quality",
-      description: `Unreliable software costs —> trust and money \nI apply thorough testing across frontend and backend \nYour users get a smooth, stable experience, and you launch with confidence`,
-      image: "testBg.svg",
+      time: "Jun 2023",
+      title: "Moved to Finland",
+      description:
+        "Relocated to Finland to continue my studies, embracing a new culture and environment while diving deeper into software development",
+      image: "",
     },
     {
-      title: "Deployment",
-      description: `Go live without the headaches \nI handle hosting, optimization, and monitoring end to end \nYour app runs securely, reliably, and scales seamlessly as your audience grows`,
-      image: "hostingBg.svg",
+      time: "Apr 2024",
+      title: "Development Jam | Front-End Team Lead",
+      description:
+        "Led a 5-member international team to build a disaster-response platform, delivering an MVP in 6 weeks with API integrations, optimized routing, and interactive earthquake simulations",
+      image: "",
+    },
+    {
+      time: "Oct 2024 – Jan 2025",
+      title: "Software Development Intern | BrainBites AI",
+      description:
+        "Gained real-world experience by migrating core components from Vue.js to React + TypeScript, building a web scraper with Slack integration, performing workflow testing, and collaborating with the CTO to deliver reliable, scalable features",
+      image: "",
+    },
+    {
+      time: "Present",
+      title: "Finishing My Studies",
+      description:
+        "Currently wrapping up my IT degree at Centria UAS, sharpening my skills, exploring front-end development, and working on personal projects that push me to build intuitive and impactful experiences",
+      image: "",
     },
   ],
 };
