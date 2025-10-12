@@ -1,7 +1,33 @@
-export default function Projects() {
+"use client";
+
+import { Project } from "../_data/data";
+import { ProjectCard } from "./_ui/ProjectCard";
+
+interface ProjectsProps {
+  projects: Project[];
+  barlowCondensedClassname: string;
+}
+
+export default function Projects({
+  projects,
+  barlowCondensedClassname,
+}: ProjectsProps) {
   return (
-    <div id="projects" className="h-screen bg-yellow-400">
-      Projects
-    </div>
+    <section
+      id="projects"
+      className="relative min-h-screen overflow-hidden py-40 bg-primary-950"
+    >
+      <div className="flex flex-col w-full min-h-screen justify-center">
+        {projects.map((project, idx) => {
+          return (
+            <ProjectCard
+              key={idx}
+              project={project}
+              font={barlowCondensedClassname}
+            />
+          );
+        })}
+      </div>
+    </section>
   );
 }

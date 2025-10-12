@@ -31,53 +31,6 @@
   --color-text-primary: #e5e5e5; /* light gray for readable text */
   --color-text-secondary: #bcb8b8; /* muted gray for secondary info */
   --color-text-light: #ffffff; /* pure white for headings or highlights */
-
-  --gradient-accent-1: linear-gradient(
-    135deg,
-    #7f1d1d 0%,
-    /* accent-900 */ #991b1b 30%,
-    /* accent-800 */ #450a0a 100% /* accent-950 */
-  );
-
-  --gradient-accent-2: linear-gradient(
-    145deg,
-    #b91c1c 0%,
-    /* accent-700 */ #7f1d1d 40%,
-    /* accent-900 */ #0a0a0a 100% /* primary-900 (near-black) */
-  );
-
-  --gradient-accent-3: radial-gradient(
-    circle at center,
-    #dc2626 0%,
-    /* accent-600 (bright red center) */ #7f1d1d 40%,
-    /* accent-900 */ #000000 90% /* pure black edges */
-  );
-
-  --gradient-black-radial-top: radial-gradient(
-    circle at top,
-    #000000 0%,
-    #0a0a0a 40%,
-    #450a0a 70%,
-    #7f1d1d 60%,
-    #450a0a 70%
-  );
-
-  --gradient-black-radial-bottom: radial-gradient(
-    circle at bottom,
-    #000000 0%,
-    #0a0a0a 40%,
-    #450a0a 70%,
-    #7f1d1d 84%,
-    #0a0a0a 100%
-  );
-
-  --gradient-black-radial-middle: radial-gradient(
-    circle at center,
-    #0a0a0a 0%,
-    #450a0a 40%,
-    #7f1d1d 70%,
-    #0a0a0a 100%
-  );
 }
 
 @theme {
@@ -111,9 +64,25 @@
   --color-text-primary: oklch(var(--color-text-primary) / <alpha-value>);
   --color-text-secondary: oklch(var(--color-text-secondary) / <alpha-value>);
   --color-text-light: oklch(var(--color-text-light) / <alpha-value>);
+
+  /* custom breakpoint */
+  --breakpoint-3xl: 140rem;
 }
 
 @layer components {
+  /* clip path  */
+  .mask-nothing-inside {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+  }
+
+  .mask-fill {
+    clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
+  }
+
+  /* clip path  end */
+  /* ------------------------------------------------------------------------ */
+  /* loading spinner  */
+
   .spinner {
     @apply m-[3.2rem_auto_1.6rem] w-[60px] aspect-square rounded-full 
            border-[8px] border-primary-900 border-r-accent-200 animate-spin;
@@ -124,62 +93,165 @@
            border-[2px] border-accent-200 border-r-transparent animate-spin;
   }
 
+  /* loading spinner end*/
+  /* ------------------------------------------------------------------------ */
+  /* Animated Glow Effect */
+
+  .glow-stone {
+    box-shadow: 0 4px 3px #78716c;
+    animation: glowStone 6s infinite linear;
+  }
+
+  @keyframes glowStone {
+    0% {
+      box-shadow: 0 4px 3px #78716c;
+    }
+    25% {
+      box-shadow: 0 4px 3px #f4f4f5;
+    }
+    50% {
+      box-shadow: 0 4px 3px #475569;
+    }
+    75% {
+      box-shadow: 0 4px 3px #f4f4f5;
+    }
+    100% {
+      box-shadow: 0 4px 3px #78716c;
+    }
+  }
+
+  .glow-stone-text {
+    color: #ececec;
+    text-shadow: 0 0 3px #ececec, 0 0 6px #ececec;
+    animation: smoothGlow 3s infinite ease-in-out;
+  }
+
+  @keyframes smoothGlow {
+    0% {
+      color: #ececec;
+      text-shadow: 0 0 3px #ececec, 0 0 6px #ececec;
+    }
+    25% {
+      color: #cecece;
+      text-shadow: 0 0 5px #cecece, 0 0 10px #cecece;
+    }
+    50% {
+      color: #f4f4f5;
+      text-shadow: 0 0 8px #f4f4f5, 0 0 16px #f4f4f5;
+    }
+    75% {
+      color: #cecece;
+      text-shadow: 0 0 5px #cecece, 0 0 10px #cecece;
+    }
+    100% {
+      color: #ececec;
+      text-shadow: 0 0 3px #ececec, 0 0 6px #ececec;
+    }
+  }
+
+  .glow-stone-text-dark {
+    color: #a8a29e; /* stone-400 */
+    text-shadow: 0 0 4px #57534e, 0 0 8px #44403c;
+    animation: smoothStoneGlow 3.5s infinite ease-in-out;
+  }
+
+  @keyframes smoothStoneGlow {
+    0% {
+      color: #a8a29e; /* stone-400 */
+      text-shadow: 0 0 4px #57534e, 0 0 8px #44403c;
+    }
+    25% {
+      color: #d6d3d1; /* stone-300 */
+      text-shadow: 0 0 6px #78716c, 0 0 12px #57534e;
+    }
+    50% {
+      color: #e7e5e4; /* stone-200 */
+      text-shadow: 0 0 10px #a8a29e, 0 0 20px #78716c;
+    }
+    75% {
+      color: #d6d3d1; /* stone-300 */
+      text-shadow: 0 0 6px #78716c, 0 0 12px #57534e;
+    }
+    100% {
+      color: #a8a29e; /* stone-400 */
+      text-shadow: 0 0 4px #57534e, 0 0 8px #44403c;
+    }
+  }
+
+  /* ------------------------------------------------------------------------ */
+  /* ... your other component classes ... */
+  /* ------------------------------------------------------------------------ */
+  /* text ultils */
+
   .navlinks {
     @apply text-4xl md:text-5xl lg:text-6xl font-bold;
   }
 
-  .heroText {
-    font-size: 3.2rem; /* default */
-    line-height: 1.1;
-  }
-
-  /* Small screens and up (sm) */
-  @media (min-width: 640px) {
-    .heroText {
-      font-size: 6rem;
-      line-height: 1.1;
-    }
-  }
-
-  /* Medium screens and up (md) */
-  @media (min-width: 768px) {
-    .heroText {
-      font-size: 8rem;
-      line-height: 1.1;
-    }
-  }
-
-  /* Large screens and up (lg) */
-  @media (min-width: 1024px) {
-    .heroText {
-      font-size: 11rem;
-      line-height: 1.1;
-    }
-  }
-
-  /* Extra-large screens and up (xl) */
-  @media (min-width: 1280px) {
-    .heroText {
-      font-size: 15rem;
-      line-height: 0.9;
-    }
+  .hero-text {
+    font-size: clamp(3.2rem, 8vw + 1rem, 15rem);
+    line-height: clamp(0.9, 1vw + 1, 1.1);
+    font-weight: bold;
   }
 
   .heading {
     @apply text-2xl md:text-3xl lg:text-4xl font-bold;
   }
 
+  .card-heading {
+    @apply text-3xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-bold;
+  }
+
+  .big-card-text {
+    @apply text-4xl md:text-5xl lg:text-6xl 2xl:text-7xl 3xl:text-9xl;
+  }
+
+  .big-card-text-v2 {
+    @apply text-3xl md:text-4xl lg:text-5xl 2xl:text-6xl 3xl:text-8xl;
+  }
+
+  .footer-text {
+    @apply text-xl sm:text-3xl lg:text-5xl 3xl:text-6xl;
+  }
+
+  .section-heading {
+    @apply text-4xl md:text-5xl lg:text-6xl font-bold;
+  }
+
   .subheading {
     @apply text-xl md:text-2xl lg:text-3xl font-semibold;
   }
 
+  .nav {
+    @apply text-sm lg:text-2xl 3xl:text-5xl;
+  }
+
+  .project-body-text {
+    @apply text-xl lg:text-2xl 3xl:text-5xl;
+  }
+
+  .project-header-text {
+    @apply text-5xl  lg:text-6xl 2xl:text-7xl 3xl:text-9xl;
+  }
+
   .body-text {
-    @apply text-base md:text-lg lg:text-xl;
+    @apply text-base md:text-lg lg:text-xl xl:text-2xl 3xl:text-4xl;
   }
 
   .body-text-2 {
-    @apply text-sm md:text-base lg:text-lg xl:text-xl;
+    @apply text-sm md:text-base lg:text-lg xl:text-xl 3xl:text-3xl;
   }
+
+  .body-text-3 {
+    @apply text-[9px] sm:text-xs md:text-xl xl:text-3xl 3xl:text-5xl font-light text-stone-300;
+  }
+
+  .body-text-header {
+    @apply text-[10px] sm:text-sm md:text-2xl xl:text-4xl 3xl:text-5xl text-stone-500;
+  }
+
+  /* text ultils end*/
+  /* ------------------------------------------------------------------------ */
+  /* card utlis  */
 
   .card-responsive {
     @apply rounded-lg shadow-md overflow-hidden;
@@ -196,6 +268,10 @@
     @apply sm:w-full md:w-2/3;
   }
 
+  /* card utlis end */
+  /* ------------------------------------------------------------------------ */
+  /* layout utils */
+
   .flex-responsive {
     @apply flex flex-col md:flex-row;
   }
@@ -208,9 +284,55 @@
     @apply px-4 py-3 sm:px-6 sm:py-4.5 md:px-8 md:py-6 lg:px-10 lg:py-8;
   }
 
+  .p-responsive-small {
+    @apply px-2 py-1 sm:px-3 sm:py-1.5 md:px-4 md:py-3 lg:px-5 lg:py-4;
+  }
+
+  .p-responsive-tb {
+    @apply py-2 sm:py-3.5 md:py-5 lg:pb-7.5;
+  }
+
+  .p-responsive-tb-small {
+    @apply py-1 sm:py-1.5 md:py-2 lg:pb-2.5;
+  }
+
+  .p-responsive-tb-small-v2 {
+    @apply py-1 sm:py-1.5 md:py-2 lg:py-2.5;
+  }
+
+  .p-responsive-lr {
+    @apply px-4 sm:px-6 md:px-8 lg:px-10;
+  }
+
+  .p-responsive-lr-small {
+    @apply px-1 sm:px-1.5 md:px-2 lg:px-2.5;
+  }
+
+  .p-responsive-lr-small-v2 {
+    @apply px-2 sm:px-2.5 md:px-3 lg:px-3.5;
+  }
+
   .m-responsive {
     @apply m-4 sm:m-6 md:m-8 lg:m-10;
   }
+
+  .m-responsive-tb-small {
+    @apply my-1 sm:my-1.5 md:my-2 lg:mb-2.5;
+  }
+
+  .m-responsive-tb {
+    @apply my-2 sm:my-3.5 md:my-5 lg:mb-7.5;
+  }
+
+  .m-responsive-t {
+    @apply mt-2 sm:mt-3.5 md:mt-5 lg:mt-7.5;
+  }
+
+  .m-responsive-t-big {
+    @apply mt-12 lg:mt-24;
+  }
+
+  /* layout utils end*/
 }
 
 @layer utilities {
