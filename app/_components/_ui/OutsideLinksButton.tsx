@@ -94,7 +94,7 @@ export const OutsideLinksButton = ({
         {children}
         <div
           ref={underLineRef}
-          className="h-0.5 lg:h-1 w-full bg-stone-300 -translate-x-[200%]"
+          className="rounded-full h-0.5 lg:h-1 w-full bg-stone-300 -translate-x-[200%]"
         />
       </Link>
     );

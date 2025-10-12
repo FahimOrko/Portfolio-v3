@@ -14,7 +14,8 @@ export interface Project {
   title: string;
   description: string[];
   tech: string[];
-  links?: {
+  image?: string[];
+  links: {
     demo?: string;
     docs?: string;
   };
@@ -146,14 +147,24 @@ I love turning ideas into clean, fast, and meaningful digital experiences, with 
       id: 1,
       title: "The Blue Oasis",
       description: [
-        "Blue Oasis is a cabin booking website designed to make finding your next getaway simple and stress free. You can browse cozy cabins, check their real-time availability, and book your stay all in one smooth flow.",
-        "The site is built with Next.js, Tailwind CSS, Supabase, and NextAuth, giving it a modern, secure, and fast foundation. Once you log in, you can pick available dates, confirm your booking, and manage everything from your personal dashboard.",
-        "This is a demo project, so there’s no payment system yet, and Google login is restricted but if you’d like to try it out, just reach out and I’ll give you access. The project code is currently private.",
+        "Blue Oasis is a concept cabin booking website designed to make finding your next getaway simple and stress free. You can browse cozy cabins, check their real-time availability, and book your stay all in one smooth flow.",
+        "The site is built with Next.js, Tailwind CSS, Supabase, and NextAuth, making it fast, secure, and easy to use. Just log in with your Google account, pick the dates you want, and confirm your booking. From your personal dashboard, you can manage everything, edit or cancel your stay, update your profile, and more, all in one place",
+        "Since this is a concept project, it’s still in development. Thus, Google login is restricted to only some test users, but if you’d like to try it out, just reach out and I’ll give you access. The project code is also in a private repository for now",
       ],
       tech: ["Next.js", "NextAuth", "Supabase", "Tailwind CSS"],
       links: {
         demo: "https://the-blue-oasis-lovat.vercel.app/",
       },
+      image: [
+        "/projects/blue-oasis/blue-oasis-01.jpg",
+        "/projects/blue-oasis/blue-oasis-02.jpg",
+        "/projects/blue-oasis/blue-oasis-03.jpg",
+        "/projects/blue-oasis/blue-oasis-04.jpg",
+        "/projects/blue-oasis/blue-oasis-05.jpg",
+        "/projects/blue-oasis/blue-oasis-06.jpg",
+        "/projects/blue-oasis/blue-oasis-07.jpg",
+        "/projects/blue-oasis/blue-oasis-08.jpg",
+      ],
     },
     {
       id: 0,
@@ -161,7 +172,7 @@ I love turning ideas into clean, fast, and meaningful digital experiences, with 
       description: [
         "TrackFinn is a real-time train tracker that lets you follow trains running across Finland all on an interactive live map. Whether you're planning a trip or just curious, you can see exactly where trains are and what they're up to.",
         "Looking for a specific train? Just type in its number, type, or departure date, and you’ll get real-time details like its current location and status, updated as it moves.",
-        "The site is built with React, Tailwind CSS, React Router, React Query, Mapbox GL JS, and Framer Motion to keep everything fast, smooth, and easy to use.",
+        "The site is built with React, Tailwind CSS, React Router, React Query, Mapbox GL JS, and Framer Motion to keep everything fast, smooth, and easy to use. The data displayed on the website is fetched from Digistart’s official train data using GraphQL queries",
       ],
       tech: [
         "React",
@@ -178,6 +189,13 @@ I love turning ideas into clean, fast, and meaningful digital experiences, with 
         demo: "https://track-finn.vercel.app/",
         docs: "https://github.com/FahimOrko/TrackFinn",
       },
+      image: [
+        "/projects/track-finn/track-finn-01.jpg",
+        "/projects/track-finn/track-finn-02.jpg",
+        "/projects/track-finn/track-finn-03.jpg",
+        "/projects/track-finn/track-finn-05.jpg",
+        "/projects/track-finn/track-finn-04.jpg",
+      ],
     },
   ],
 

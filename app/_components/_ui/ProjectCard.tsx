@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/all";
 import { useRef, useState } from "react";
 import { OutsideLinksButton } from "./OutsideLinksButton";
+import Image from "next/image";
 
 interface ProjectCardCardProps {
   project: Project;
@@ -149,29 +150,54 @@ export const ProjectCard = ({ project, font }: ProjectCardCardProps) => {
         >
           {/* description text  */}
           {project.description.map((text, idx) => (
-            <p key={idx} className="project-body-text 3xl:pb-12">
+            <p
+              key={idx}
+              className="project-body-text 3xl:pb-12 font-light tracking-wider"
+            >
               {text}
             </p>
           ))}
-          {/* images  */}
 
           {/* buttons  */}
-          <div className="flex gap-4 md:gap-8">
-            <OutsideLinksButton
-              href={`${project.links?.docs}`}
-              projectCard={true}
-              className=""
-            >
-              Read more
-            </OutsideLinksButton>
+          <div className="flex gap-4 md:gap-8 w-full items-center justify-center m-responsive-tb-small">
+            {project.links?.docs && (
+              <OutsideLinksButton
+                href={`${project.links?.docs}`}
+                projectCard={true}
+                className=""
+              >
+                Read more
+              </OutsideLinksButton>
+            )}
 
-            <OutsideLinksButton
-              href={`${project.links?.demo}`}
-              projectCard={true}
-              className=""
-            >
-              Live Demo
-            </OutsideLinksButton>
+            {project.links?.demo && (
+              <OutsideLinksButton
+                href={`${project.links?.demo}`}
+                projectCard={true}
+                className=""
+              >
+                Live Demo
+              </OutsideLinksButton>
+            )}
+          </div>
+          {/* images  */}
+
+          <div className="flex flex-wrap gap-8 md:gap-16 items-center justify-center">
+            {project.image?.map((href, idx) => {
+              return (
+                <div
+                  key={idx}
+                  className="relative aspect-video w-full md:w-[44%] rounded-3xl"
+                >
+                  <Image
+                    fill={true}
+                    src={href}
+                    alt={project.title + " image"}
+                    className="object-cover object-center text-stone-300 bg-red-800/10 rounded-3xl md:zoomable-image"
+                  />
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

@@ -95,6 +95,18 @@
 
   /* loading spinner end*/
   /* ------------------------------------------------------------------------ */
+  /* Image zoom  */
+  .zoomable-image {
+    transition: transform 0.3s ease;
+    cursor: zoom-in;
+  }
+
+  .zoomable-image:hover {
+    transform: scale(1.2);
+  }
+
+  /* Image zoom end */
+  /* ------------------------------------------------------------------------ */
   /* Animated Glow Effect */
 
   .glow-stone {
@@ -226,7 +238,7 @@
   }
 
   .project-body-text {
-    @apply text-xl lg:text-2xl 3xl:text-5xl;
+    @apply text-lg lg:text-2xl 3xl:text-5xl;
   }
 
   .project-header-text {
