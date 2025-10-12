@@ -1,14 +1,13 @@
 "use client";
 
 import { ExperienceItem } from "@/app/_data/data";
-import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
 import {
   DrawSVGPlugin,
   GSDevTools,
   MotionPathPlugin,
   ScrollTrigger,
 } from "gsap/all";
-import gsap from "gsap";
 import { useLayoutEffect, useRef, useState } from "react";
 
 interface TimelineProps {
@@ -65,139 +64,7 @@ const Timeline = ({ expData }: TimelineProps) => {
     };
   };
 
-  // useGSAP(() => {
-  //   if (
-  //     !mainSvgRef.current ||
-  //     !theLineRef.current ||
-  //     !followingCircleRef.current
-  //   )
-  //     return;
-
-  //   if (
-  //     !secondDivRef.current ||
-  //     !thirdDivRef.current ||
-  //     !fourthDivRef.current ||
-  //     !fifthDivRef.current ||
-  //     !sixthDivRef.current ||
-  //     !seventhDivRef.current ||
-  //     !eightDivRef.current
-  //   ) {
-  //     const divTargets = [
-  //       secondDivRef.current,
-  //       thirdDivRef.current,
-  //       fourthDivRef.current,
-  //       fifthDivRef.current,
-  //       sixthDivRef.current,
-  //       seventhDivRef.current,
-  //       eightDivRef.current,
-  //     ].filter(Boolean);
-
-  //     gsap.set(divTargets, { autoAlpha: 0, scale: 0.8 });
-  //   }
-
-  //   const tl = gsap.timeline({
-  //     defaults: {
-  //       ease: "none",
-  //     },
-  //     scrollTrigger: {
-  //       trigger: mainSvgRef.current,
-  //       scrub: true,
-  //       start: "top center",
-  //       end: "bottom center",
-  //     },
-  //   });
-
-  //   const pulsestl = gsap.timeline({
-  //     defaults: {
-  //       scale: 2,
-  //       transformOrigin: "center",
-  //     },
-  //   });
-
-  //   // animating all circle, text and side divs values opaciaty to 1 and scaling up a bit
-  //   pulsestl
-  //     .fromTo(
-  //       [secondCircleRef.current, secondTextRef.current, secondDivRef.current],
-  //       {},
-  //       { scale: 1, autoAlpha: 1 },
-  //       0.94
-  //     )
-  //     .fromTo(
-  //       [thirdCircleRef.current, thirdTextRef.current, thirdDivRef.current],
-  //       {},
-  //       { scale: 1, autoAlpha: 1 },
-  //       1.44
-  //     )
-  //     .fromTo(
-  //       [fourthCircleRef.current, fourthTextRef.current, fourthDivRef.current],
-  //       {},
-  //       { scale: 1, autoAlpha: 1 },
-  //       1.99
-  //     )
-  //     .fromTo(
-  //       [fifthCircleRef.current, fifthTextRef.current, fifthDivRef.current],
-  //       {},
-  //       { scale: 1, autoAlpha: 1 },
-  //       2.67
-  //     )
-  //     .fromTo(
-  //       [sixthCircleRef.current, sixthTextRef.current, sixthDivRef.current],
-  //       {},
-  //       { scale: 1, autoAlpha: 1 },
-  //       3.37
-  //     )
-  //     .fromTo(
-  //       [
-  //         seventhCircleRef.current,
-  //         seventhTextRef.current,
-  //         seventhDivRef.current,
-  //       ],
-  //       {},
-  //       { scale: 1, autoAlpha: 1 },
-  //       4.14
-  //     )
-  //     .fromTo(
-  //       [eightCircleRef.current, eightTextRef.current, eightDivRef.current],
-  //       {},
-  //       { scale: 1, autoAlpha: 1 },
-  //       4.84
-  //     );
-
-  //   tl.to(followingCircleRef.current, { autoAlpha: 1, duration: 0.05 })
-  //     .fromTo(
-  //       theLineRef.current,
-  //       { drawSVG: "100% 100%" },
-  //       { drawSVG: "0% 100%", duration: 6 },
-  //       0
-  //     )
-  //     .fromTo(
-  //       followingCircleRef.current,
-  //       {
-  //         motionPath: {
-  //           path: theLineRef.current,
-  //           align: theLineRef.current,
-  //           alignOrigin: [0.5, 0.5],
-  //           start: 1, // Start at the END of the path
-  //           end: 1, // same value so it starts from that point
-  //         },
-  //       },
-  //       {
-  //         motionPath: {
-  //           path: theLineRef.current,
-  //           align: theLineRef.current,
-  //           alignOrigin: [0.5, 0.5],
-  //           start: 1, // from the end
-  //           end: 0, // to the beginning (top)
-  //         },
-  //         duration: 6,
-  //       },
-  //       0
-  //     )
-  //     .add(pulsestl, 0);
-
-  //   // GSDevTools.create({ animation: tl });
-  // }, []);
-
+  // getting the postions for each cirle and setting them with setpostions
   useLayoutEffect(() => {
     if (!mainSvgRef.current) return;
 
@@ -216,6 +83,7 @@ const Timeline = ({ expData }: TimelineProps) => {
     setPositions([pos1, pos2, pos3, pos4, pos5, pos6, pos7]);
   }, []);
 
+  // gsap animation timeline
   useLayoutEffect(() => {
     if (
       !mainSvgRef.current ||
@@ -266,7 +134,7 @@ const Timeline = ({ expData }: TimelineProps) => {
         trigger: mainSvgRef.current,
         scrub: true,
         start: "top center",
-        end: "bottom center",
+        end: "bottom bottom",
       },
     });
 
@@ -321,6 +189,12 @@ const Timeline = ({ expData }: TimelineProps) => {
         0
       )
       .add(pulsestl, 0);
+
+    return () => {
+      tl.kill();
+      pulsestl.kill();
+      ScrollTrigger.getAll().forEach((st) => st.kill());
+    };
   }, [positions]);
 
   return (
@@ -372,7 +246,7 @@ const Timeline = ({ expData }: TimelineProps) => {
             ref={fifthTextRef}
             className="body-text opacity-0 text04"
             style={{ fill: "#ebebe8" }}
-            x="5"
+            x="12"
             y="605"
           >
             {expData[3].time}
@@ -460,7 +334,7 @@ const Timeline = ({ expData }: TimelineProps) => {
             style={{ fill: "#ebebe8" }}
             className="ball opacity-0 ball05"
             r="20"
-            cx="125"
+            cx="130"
             cy="598"
           ></circle>
           <circle

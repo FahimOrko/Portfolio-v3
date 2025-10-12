@@ -1,9 +1,9 @@
 "use client";
 
+import { ReactNode, useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/all";
-import { ReactNode, useRef } from "react";
 
 gsap.registerPlugin(ScrollTrigger);
 

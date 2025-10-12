@@ -7,7 +7,10 @@ interface ExperienceProps {
 
 export default function Experience({ expData }: ExperienceProps) {
   return (
-    <section id="experience" className="min-h-fit bg-primary-950 my-[60dvh]">
+    <section
+      id="experience"
+      className="min-h-fit bg-primary-950 mt-[10dvh] mb-[60dvh] overflow-hidden"
+    >
       <Timeline expData={expData} />
     </section>
   );

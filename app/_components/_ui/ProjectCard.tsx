@@ -4,8 +4,8 @@ import { Project } from "@/app/_data/data";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/all";
-import Link from "next/link";
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState } from "react";
+import { OutsideLinksButton } from "./OutsideLinksButton";
 
 interface ProjectCardCardProps {
   project: Project;
@@ -120,9 +120,10 @@ export const ProjectCard = ({ project, font }: ProjectCardCardProps) => {
           />
 
           {/* Text content */}
-          <div className="p-responsive text-stone-300 w-full h-fit z-10 relative transition-all duration-700 md:group-hover:px-10 md:group-hover:text-primary-900">
+          <div className="p-responsive text-stone-300 w-full h-fit z-10 relative transition-all duration-700 md:group-hover:text-primary-900">
+            {/* header text  */}
             <h1
-              className={`${font} big-card-text-v2 tracking-wide leading-tight uppercase`}
+              className={`${font} project-header-text tracking-wide leading-tight uppercase`}
             >
               {project.title}
             </h1>
@@ -146,33 +147,31 @@ export const ProjectCard = ({ project, font }: ProjectCardCardProps) => {
           ref={descRef}
           className="flex flex-col text-stone-200 gap-6 p-responsive-lr p-responsive-tb-small mx-2 md:mx-4 overflow-hidden"
         >
+          {/* description text  */}
           {project.description.map((text, idx) => (
-            <p key={idx} className="body-text">
+            <p key={idx} className="project-body-text 3xl:pb-12">
               {text}
             </p>
           ))}
+          {/* images  */}
 
+          {/* buttons  */}
           <div className="flex gap-4 md:gap-8">
-            {project.links?.docs && (
-              <Link
-                target="_blank"
-                rel="noopener noreferrer"
-                className=" hover:bg-stone-200 text-primary-900 cursor-pointer duration-400 transition-all leading-loose tracking-wider body-text rounded-md bg-stone-400 w-fit p-responsive-lr"
-                href={`${project.links?.docs}`}
-              >
-                Read more
-              </Link>
-            )}
-            {project.links?.demo && (
-              <Link
-                target="_blank"
-                rel="noopener noreferrer"
-                className=" hover:bg-stone-200 text-primary-900 cursor-pointer duration-200 transition-all leading-loose tracking-wider body-text rounded-md bg-stone-400 w-fit p-responsive-lr"
-                href={`${project.links?.demo}`}
-              >
-                Live demo
-              </Link>
-            )}
+            <OutsideLinksButton
+              href={`${project.links?.docs}`}
+              projectCard={true}
+              className=""
+            >
+              Read more
+            </OutsideLinksButton>
+
+            <OutsideLinksButton
+              href={`${project.links?.demo}`}
+              projectCard={true}
+              className=""
+            >
+              Live Demo
+            </OutsideLinksButton>
           </div>
         </div>
       </div>

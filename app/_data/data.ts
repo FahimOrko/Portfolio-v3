@@ -7,6 +7,8 @@ export interface AboutData {
   data: string;
 }
 
+export type FooterData = string[];
+
 export interface Project {
   id: number;
   title: string;
@@ -27,24 +29,111 @@ export interface ExperienceItem {
 
 export type Navlinks = string[];
 
+interface TechItem {
+  name: string;
+  logo: string;
+}
+
+export interface TechStack {
+  frontend: TechItem[];
+  backend: TechItem[];
+  programming: TechItem[];
+  testing: TechItem[];
+  versionControl: TechItem[];
+  other: TechItem[];
+}
+
 interface Data {
   navlinks: Navlinks;
   socials: Socials[];
   aboutData: AboutData;
   projects: Project[];
   experience: ExperienceItem[];
+  footerData: FooterData;
+  techStack: TechStack;
 }
 
 const data: Data = {
   navlinks: ["home", "about", "experience", "projects", "contact"],
 
   socials: [
-    { name: "Github", href: "https://github.com/FahimOrko" },
     {
       name: "Linkedin",
       href: "https://www.linkedin.com/in/fahim-abrar-orko-2a211524a/",
     },
+    { name: "Github", href: "https://github.com/FahimOrko" },
+    { name: "Email", href: "mailto:fahimorko4122@gmail.com" },
+    { name: "CV", href: "fahim-orko-full-stack-developer.pdf" },
   ],
+
+  techStack: {
+    frontend: [
+      { name: "React.js", logo: "/logos/react.svg" },
+      { name: "Next.js", logo: "/logos/next.svg" },
+      { name: "Redux", logo: "/logos/redux.svg" },
+      { name: "TanStack Query", logo: "/logos/tanstack.svg" },
+      { name: "Tailwind CSS", logo: "/logos/tailwind.svg" },
+      { name: "GSAP", logo: "/logos/gsap.svg" },
+      { name: "Responsive Web Design", logo: "/logos/webDesign.svg" },
+    ],
+    backend: [
+      {
+        name: "Node.js",
+        logo: "/logos/node.svg",
+      },
+      {
+        name: "Express.js",
+        logo: "/logos/express.svg",
+      },
+      {
+        name: "MongoDB",
+        logo: "/logos/mongodb.svg",
+      },
+      {
+        name: "Mongoose",
+        logo: "/logos/mongodb.svg",
+      },
+      {
+        name: "SQL",
+        logo: "/logos/sql.svg",
+      },
+      {
+        name: "RESTful APIs",
+        logo: "/logos/restapi.svg",
+      },
+      {
+        name: "GraphQL",
+        logo: "/logos/graphql.svg",
+      },
+      {
+        name: "WebSockets",
+        logo: "/logos/socket.svg",
+      },
+    ],
+    programming: [
+      { name: "JavaScript", logo: "/logos/js.svg" },
+      { name: "TypeScript", logo: "/logos/ts.svg" },
+
+      { name: "Python", logo: "/logos/python.svg" },
+    ],
+    testing: [
+      { name: "Test-Driven Development (TDD)", logo: "/logos/test.svg" },
+      { name: "Cypress", logo: "/logos/cypress.svg" },
+      { name: "Jest", logo: "/logos/jest.svg" },
+    ],
+    versionControl: [
+      { name: "GitHub", logo: "/logos/git.svg" },
+      { name: "GitHub Actions", logo: "/logos/gitactions.svg" },
+      { name: "Docker", logo: "/logos/docker.svg" },
+      { name: "Agile/Scrum", logo: "/logos/agile.svg" },
+      { name: "CI/CD", logo: "/logos/cicd.svg" },
+    ],
+    other: [
+      { name: "API Integration", logo: "/logos/apiintri.svg" },
+      { name: "Cloud Deployment", logo: "/logos/cloud.svg" },
+      { name: "Cross-Browser Compatibility", logo: "/logos/crossbrowser.svg" },
+    ],
+  },
 
   aboutData: {
     data: `Hi! I'm Fahim Abrar Orko 👋
@@ -139,9 +228,15 @@ I love turning ideas into clean, fast, and meaningful digital experiences, with 
       time: "Present",
       title: "Finishing My Studies",
       description:
-        "Currently wrapping up my IT degree at Centria UAS, sharpening my skills, exploring front-end development, and working on personal projects that push me to build intuitive and impactful experiences",
+        "Currently wrapping up my IT degree at Centria UAS, sharpening my skills, exploring full-stack development, and working on personal projects that push me to build intuitive and impactful experiences",
       image: "",
     },
+  ],
+
+  footerData: [
+    "Got a big idea💡or just want to say hi?✋",
+    "I’d love to hear your story 📔",
+    "Let’s grab a coffee ☕ and talk 🗣️",
   ],
 };
 

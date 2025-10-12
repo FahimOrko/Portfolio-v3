@@ -187,8 +187,8 @@ export default function About({ aboutData }: AboutProps) {
             mask={true}
           >
             <p>
-              Over the years, I’ve worked across the stack, but what excites me
-              the most is creating
+              Over the years, I’ve worked across both frontend and backend
+              development, but what excites me the most is creating
             </p>
           </TextReveal>
         </div>
@@ -212,9 +212,10 @@ export default function About({ aboutData }: AboutProps) {
             mask={true}
           >
             <p>
-              user experiences on the Front end. I love taking ideas from
-              concept turning them into reality & build interfaces that not only
-              work well but feel{" "}
+              user experiences in the{" "}
+              <span className="text-stone-500 font-semibold">Front-End.</span> I
+              love taking ideas from concept turning them into reality & build
+              interfaces that not only work well but feel{" "}
               <span className="text-stone-500 font-semibold">smooth,</span>{" "}
               <span className="text-stone-500 font-semibold">fast</span> and{" "}
               <span className="text-stone-500 font-semibold">meaningful </span>

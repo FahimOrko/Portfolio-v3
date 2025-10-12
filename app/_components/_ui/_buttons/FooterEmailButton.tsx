@@ -1,0 +1,52 @@
+"use client";
+
+import gsap from "gsap";
+import { FaLocationArrow } from "react-icons/fa";
+import Link from "next/link";
+import { useRef } from "react";
+import { TextReveal } from "../TextReveal";
+
+export const FooterEmailButton = () => {
+  const arrowRef = useRef<HTMLSpanElement | null>(null);
+  const boxRef = useRef<HTMLAnchorElement | null>(null);
+
+  const onMouseEnter = () => {
+    gsap.to(arrowRef.current, {
+      rotate: -90,
+      duration: 0.4,
+      ease: "power2.out",
+    });
+  };
+  const onMouseLeave = () => {
+    gsap.to(arrowRef.current, {
+      rotate: 0,
+      duration: 0.4,
+      ease: "power2.in",
+    });
+  };
+
+  return (
+    <TextReveal
+      stagger={0.1}
+      type={"lines"}
+      delay={0}
+      animateOnScroll={true}
+      mask={false}
+    >
+      <Link
+        href={"mailto:fahimorko4122@gmail.com"}
+        target="_blank"
+        ref={boxRef}
+        onMouseEnter={onMouseEnter}
+        onMouseLeave={onMouseLeave}
+        rel="noopener noreferrer"
+        className={`text-stone-400 group hover:text-stone-300 transition-all duration-500 shadow-lg md:hover:shadow-stone-300 p-responsive-lr p-responsive-tb-small-v2 bg-stone-800 rounded-full border-2 text-center md:hover:translate-y-[4%] md:hover:translate-x-[4%] flex gap-2 md:gap-4 w-full h-full items-center justify-center subheading`}
+      >
+        <span ref={arrowRef}>
+          <FaLocationArrow className="rotate-90" />
+        </span>
+        <span className="group-hover:text-stone-300">Send me an Email</span>
+      </Link>
+    </TextReveal>
+  );
+};

@@ -2,9 +2,11 @@ import { Barlow_Condensed } from "next/font/google";
 import About from "./_components/About";
 import Contact from "./_components/Contact";
 import Experience from "./_components/Experience";
+import Hero from "./_components/Hero";
 import Projects from "./_components/Projects";
 import data from "./_data/data";
-import Hero from "./_components/Hero";
+import HowItAllBegan from "./_components/_ui/HowItAllBegan";
+import SomeOfMyWorks from "./_components/_ui/SomeOfMyWorks";
 
 const barlowCondensed = Barlow_Condensed({
   subsets: ["latin"],
@@ -22,12 +24,14 @@ export default function page() {
 
   return (
     <>
-      {/* <Hero />
-      <About /> */}
-      {/* <Projects
+      <Hero />
+      <About />
+      <SomeOfMyWorks />
+      <Projects
         barlowCondensedClassname={barlowCondensedClassname}
         projects={projects}
-      /> */}
+      />
+      <HowItAllBegan />
       <Experience expData={exp} />
       <Contact />
     </>

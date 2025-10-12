@@ -1,11 +1,7 @@
 "use client";
 
-import { useRef } from "react";
 import { Project } from "../_data/data";
 import { ProjectCard } from "./_ui/ProjectCard";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/all";
 
 interface ProjectsProps {
   projects: Project[];

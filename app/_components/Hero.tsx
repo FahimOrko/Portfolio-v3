@@ -1,21 +1,19 @@
 "use client";
 
-import { HeroData } from "@/app-v1/_data/data";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/all";
 import Image from "next/image";
 import { useRef } from "react";
 import { TextReveal } from "./_ui/TextReveal";
-import { ScrollTrigger } from "gsap/all";
 
 interface HeroProps {
-  heroData?: HeroData;
   barlowFont?: string;
 }
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function Hero({ heroData, barlowFont }: HeroProps) {
+export default function Hero({ barlowFont }: HeroProps) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
 
@@ -91,12 +89,12 @@ export default function Hero({ heroData, barlowFont }: HeroProps) {
           </div>
         </div>
 
-        <Image
+        {/* <Image
           fill={true}
           src={".svg"}
           alt="profile-pic"
-          className="object-contain object-bottom text-stone-300 bg-red-800/10"
-        />
+          className="object-contain object-bottom opacity-50 rounded-4xl text-stone-300 bg-red-800/10"
+        /> */}
       </div>
     </section>
   );
