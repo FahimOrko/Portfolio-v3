@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Josefin_Sans, Noto_Serif } from "next/font/google";
 import "./globals.css";
 import LenisProvider from "./_components/_ui/LenisProvider";
@@ -44,6 +45,7 @@ export default function RootLayout({
         <main className="bg-primary-950 w-full min-h-screen select-none">
           <LenisProvider>{children}</LenisProvider>
         </main>
+        <Analytics />
       </body>
     </html>
   );
