@@ -41,7 +41,7 @@ export default function RootLayout({
         <header className="relative">
           <Navbar socials={socials} />
         </header>
-        <main className="bg-primary-950 w-full min-h-screen">
+        <main className="bg-primary-950 w-full min-h-screen select-none">
           <LenisProvider>{children}</LenisProvider>
         </main>
       </body>

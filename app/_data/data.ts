@@ -24,7 +24,8 @@ export interface Project {
 export interface ExperienceItem {
   time: string;
   title: string;
-  description: string;
+  description: string | string[];
+  outerLinks?: string[];
   image?: string;
 }
 
@@ -202,51 +203,61 @@ I love turning ideas into clean, fast, and meaningful digital experiences, with 
   experience: [
     {
       time: "2020",
-      title: "High School Graduation",
+      title: "Graduated from high school",
       description:
-        "Completed high school and took the first step toward a career in tech, curious about programming and problem-solving",
+        "Graduated from high school and took my first step toward building a career in tech",
       image: "",
     },
     {
       time: "2021 – 2022",
-      title: "BRAC University, Bangladesh",
+      title: "Started my BSc in IT at Brac University",
       description:
-        "Started my IT studies at BRAC University, building a solid foundation in programming, web development, and software engineering principles",
+        "Started my BSc in IT at Brac University, where I wrote my first lines of code and instantly fell in love with programming and the deeper I went, the more fascinated I became",
       image: "",
     },
     {
       time: "Aug 2022",
       title: "Accepted to Centria UAS",
       description:
-        "Received an offer from Centria University of Applied Sciences in Finland and decided to transfer, aiming to explore new opportunities and experiences abroad",
+        "While studying in BRAC, I applied for the Finnish UAS exam and got an offer from Centria University of Applied Sciences. I accepted it and decided to start a new chapter of my life and career here",
       image: "",
     },
     {
       time: "Jun 2023",
       title: "Moved to Finland",
       description:
-        "Relocated to Finland to continue my studies, embracing a new culture and environment while diving deeper into software development",
+        "After almost a year, I finally moved to Finland. The visa process took longer than expected because of the COVID situation",
       image: "",
     },
     {
       time: "Apr 2024",
       title: "Development Jam | Front-End Team Lead",
       description:
-        "Led a 5-member international team to build a disaster-response platform, delivering an MVP in 6 weeks with API integrations, optimized routing, and interactive earthquake simulations",
+        "While studying at Centria, I found an event called Development Jam and decided to join. It turned out to be an amazing experience, our five-member international team had six weeks to build a working app, and we actually pulled it off. I was the front-end team lead, so I focused on designing and building the user interface. You can find more details about the project on my CV",
       image: "",
     },
     {
       time: "Oct 2024 – Jan 2025",
       title: "Software Development Intern | BrainBites AI",
-      description:
-        "Gained real-world experience by migrating core components from Vue.js to React + TypeScript, building a web scraper with Slack integration, performing workflow testing, and collaborating with the CTO to deliver reliable, scalable features",
+      description: [
+        "I started my first internship, and it was a great learning experience that showed me how real-world development differs from personal projects",
+        "My main tasks included",
+        "Migrating core components from Vue.js to React with TypeScript",
+        "Building a web scraper with Slack integration",
+        "Testing workflows",
+        "Collaborating with the CTO to deliver reliable, scalable features",
+        "Learn more here",
+      ],
+      outerLinks: [
+        "https://blog.herizon.io/talent-stories-fahim-orko-brainbites/",
+      ],
       image: "",
     },
     {
       time: "Present",
       title: "Finishing My Studies",
       description:
-        "Currently wrapping up my IT degree at Centria UAS, sharpening my skills, exploring full-stack development, and working on personal projects that push me to build intuitive and impactful experiences",
+        "Now I’m finishing up my studies Centria UAS, honing my skills, exploring full-stack development, and working on personal projects that make a real difference",
       image: "",
     },
   ],
