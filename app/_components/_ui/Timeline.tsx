@@ -2,30 +2,21 @@
 
 import { ExperienceItem } from "@/app/_data/data";
 import gsap from "gsap";
-import {
-  DrawSVGPlugin,
-  GSDevTools,
-  MotionPathPlugin,
-  ScrollTrigger,
-} from "gsap/all";
+import { DrawSVGPlugin, MotionPathPlugin, ScrollTrigger } from "gsap/all";
 import { useLayoutEffect, useRef, useState } from "react";
+import { OutsideLinksButton } from "./OutsideLinksButton";
 
 interface TimelineProps {
   expData: ExperienceItem[];
 }
 
-gsap.registerPlugin(ScrollTrigger, MotionPathPlugin, DrawSVGPlugin, GSDevTools);
+gsap.registerPlugin(ScrollTrigger, MotionPathPlugin, DrawSVGPlugin);
 
 const Timeline = ({ expData }: TimelineProps) => {
   const mainSvgRef = useRef<SVGSVGElement>(null);
   const theLineRef = useRef<SVGPathElement>(null);
-  const [positions, setPositions] = useState<{ top: number; left: number }[]>(
-    []
-  );
-  const [svgHeight, setSvgHeight] = useState<number>(0);
-
-  // ---- all cirle refs
   const followingCircleRef = useRef<SVGCircleElement>(null);
+
   const secondCircleRef = useRef<SVGCircleElement>(null);
   const thirdCircleRef = useRef<SVGCircleElement>(null);
   const fourthCircleRef = useRef<SVGCircleElement>(null);
@@ -34,7 +25,6 @@ const Timeline = ({ expData }: TimelineProps) => {
   const seventhCircleRef = useRef<SVGCircleElement>(null);
   const eightCircleRef = useRef<SVGCircleElement>(null);
 
-  // ---- all text ref
   const secondTextRef = useRef<SVGTextElement>(null);
   const thirdTextRef = useRef<SVGTextElement>(null);
   const fourthTextRef = useRef<SVGTextElement>(null);
@@ -43,7 +33,6 @@ const Timeline = ({ expData }: TimelineProps) => {
   const seventhTextRef = useRef<SVGTextElement>(null);
   const eightTextRef = useRef<SVGTextElement>(null);
 
-  // ---- all div ref
   const secondDivRef = useRef<HTMLDivElement>(null);
   const thirdDivRef = useRef<HTMLDivElement>(null);
   const fourthDivRef = useRef<HTMLDivElement>(null);
@@ -52,25 +41,39 @@ const Timeline = ({ expData }: TimelineProps) => {
   const seventhDivRef = useRef<HTMLDivElement>(null);
   const eightDivRef = useRef<HTMLDivElement>(null);
 
+  const [positions, setPositions] = useState<{ top: number; left: number }[]>(
+    []
+  );
+  const [svgHeight, setSvgHeight] = useState<number>(0);
+  const [scaleFactor, setScaleFactor] = useState<number>(1);
+
+  // Detect mobile screen
+  useLayoutEffect(() => {
+    const handleResize = () => {
+      setScaleFactor(window.innerWidth < 768 ? 2 : 1);
+    };
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  // Corrected getPosition (do NOT multiply by scaleFactor)
   const getPosition = (circle: SVGCircleElement | null) => {
     if (!circle || !mainSvgRef.current) return { top: 0, left: 0 };
-
     const svgRect = mainSvgRef.current.getBoundingClientRect();
     const circleRect = circle.getBoundingClientRect();
-
     return {
       top: circleRect.top - svgRect.top + circleRect.height / 2,
       left: circleRect.left - svgRect.left + circleRect.width / 2,
     };
   };
 
-  // getting the postions for each cirle and setting them with setpostions
+  // Calculate positions
   useLayoutEffect(() => {
     if (!mainSvgRef.current) return;
 
     const svgRect = mainSvgRef.current.getBoundingClientRect();
-    const svgHeight = svgRect.height;
-    setSvgHeight(svgHeight);
+    setSvgHeight(svgRect.height);
 
     const pos1 = getPosition(secondCircleRef.current);
     const pos2 = getPosition(thirdCircleRef.current);
@@ -81,9 +84,11 @@ const Timeline = ({ expData }: TimelineProps) => {
     const pos7 = getPosition(eightCircleRef.current);
 
     setPositions([pos1, pos2, pos3, pos4, pos5, pos6, pos7]);
-  }, []);
+  }, [scaleFactor]);
 
-  // gsap animation timeline
+  const scaledY = (y: number) => y * scaleFactor;
+
+  // GSAP Animations (unchanged)
   useLayoutEffect(() => {
     if (
       !mainSvgRef.current ||
@@ -153,10 +158,9 @@ const Timeline = ({ expData }: TimelineProps) => {
     ];
 
     const times = [0.94, 1.44, 1.99, 2.67, 3.37, 4.14, 4.84];
-
-    animateGroups.forEach((group, i) => {
-      pulsestl.fromTo(group, {}, { scale: 1, autoAlpha: 1 }, times[i]);
-    });
+    animateGroups.forEach((group, i) =>
+      pulsestl.fromTo(group, {}, { scale: 1, autoAlpha: 1 }, times[i])
+    );
 
     tl.to(followingCircleRef.current, { autoAlpha: 1, duration: 0.05 })
       .fromTo(
@@ -201,168 +205,131 @@ const Timeline = ({ expData }: TimelineProps) => {
     <div className="flex flex-row h-fit w-full relative overflow-hidden">
       <div className="w-[55%] md:w-[60%] h-fit flex-shrink-0 overflow-hidden">
         <svg
-          id="svg"
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 -50 500 1500"
-          className="w-full h-auto overflow-opacity-0 relative bg-black"
           ref={mainSvgRef}
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox={`0 -50 500 ${1500 * scaleFactor}`}
+          className="w-full h-auto overflow-hidden relative bg-black"
         >
-          <path className="line01 line" d="M 10 100 600 100"></path>
-          <path className="line02 line" d="M 10 250 600 250"></path>
-          <path className="line03 line" d="M 10 400 600 400"></path>
-          <path className="line04 line" d="M 10 600 600 600"></path>
-          <path className="line05 line" d="M 10 800 600 800"></path>
-          <path className="line06 line" d="M 10 1000 600 1000"></path>
-          <path className="line07 line" d="M 10 1200 600 1200"></path>
-
-          <text
-            ref={secondTextRef}
-            className="body-text opacity-0 text01"
-            style={{ fill: "#ebebe8" }}
-            x="130"
-            y="108"
-          >
-            {expData[0].time}
-          </text>
-          <text
-            ref={thirdTextRef}
-            className="body-text opacity-0 text02"
-            style={{ fill: "#ebebe8" }}
-            x="81"
-            y="255"
-          >
-            {expData[1].time}
-          </text>
-          <text
-            ref={fourthTextRef}
-            className="body-text opacity-0 text03"
-            style={{ fill: "#ebebe8" }}
-            x="41"
-            y="405"
-          >
-            {expData[2].time}
-          </text>
-          <text
-            ref={fifthTextRef}
-            className="body-text opacity-0 text04"
-            style={{ fill: "#ebebe8" }}
-            x="12"
-            y="605"
-          >
-            {expData[3].time}
-          </text>
-          <text
-            ref={sixthTextRef}
-            className="body-text opacity-0 text05"
-            style={{ fill: "#ebebe8" }}
-            x="41"
-            y="805"
-          >
-            {expData[4].time}
-          </text>
-          <text
-            ref={seventhTextRef}
-            className="body-text opacity-0 text05"
-            style={{ fill: "#ebebe8" }}
-            x="40"
-            y="1005"
-          >
-            {expData[5].time}
-          </text>
-          <text
-            ref={eightTextRef}
-            className="body-text opacity-0 text05"
-            style={{ fill: "#ebebe8" }}
-            x="125"
-            y="1205"
-          >
-            {expData[6].time}
-          </text>
-
+          {/* Motion Path */}
           <path
             ref={theLineRef}
             className="theLine"
-            d="
-        M -5,1420
-        Q 450 1170 300 950
-        T 130 650
-        Q 100 550 250 300
-        T 0 0
-        "
+            d={`
+              M -5,${scaledY(1420)}
+              Q 450 ${scaledY(1170)} 300 ${scaledY(950)}
+              T 130 ${scaledY(650)}
+              Q 100 ${scaledY(550)} 250 ${scaledY(300)}
+              T 0 0
+            `}
             fill="none"
             stroke="#b3b29f"
             strokeWidth="12px"
           />
 
-          {/* intial circle */}
+          {/* Circles */}
           <circle
             ref={followingCircleRef}
             style={{ fill: "#ebebe8" }}
             className="ball ball01 opacity-0"
             r="20"
             cx="50"
-            cy="10"
-          ></circle>
-
-          {/* All the other cricles that pop up  */}
+            cy={scaledY(10)}
+          />
           <circle
             ref={secondCircleRef}
             style={{ fill: "#ebebe8" }}
             className="ball opacity-0 ball02"
             r="20"
             cx="261"
-            cy="98"
-          ></circle>
+            cy={scaledY(98)}
+          />
           <circle
             ref={thirdCircleRef}
             style={{ fill: "#ebebe8" }}
             className="ball opacity-0 ball03"
             r="20"
-            cx="275"
-            cy="248"
-          ></circle>
+            cx="285"
+            cy={scaledY(228)}
+          />
           <circle
             ref={fourthCircleRef}
             style={{ fill: "#ebebe8" }}
             className="ball opacity-0 ball04"
             r="20"
             cx="195"
-            cy="398"
-          ></circle>
+            cy={scaledY(398)}
+          />
           <circle
             ref={fifthCircleRef}
             style={{ fill: "#ebebe8" }}
             className="ball opacity-0 ball05"
             r="20"
-            cx="130"
-            cy="598"
-          ></circle>
+            cx="135"
+            cy={scaledY(568)}
+          />
           <circle
             ref={sixthCircleRef}
             style={{ fill: "#ebebe8" }}
             className="ball opacity-0 ball06"
             r="20"
-            cx="201"
-            cy="798"
-          ></circle>
+            cx="179"
+            cy={scaledY(758)}
+          />
           <circle
             ref={seventhCircleRef}
             style={{ fill: "#ebebe8" }}
             className="ball opacity-0 ball07"
             r="20"
-            cx="323"
-            cy="998"
-          ></circle>
+            cx="339"
+            cy={scaledY(1058)}
+          />
           <circle
             ref={eightCircleRef}
             style={{ fill: "#ebebe8" }}
             className="ball opacity-0 ball08"
             r="20"
-            cx="281"
-            cy="1198"
-          ></circle>
+            cx="195"
+            cy={scaledY(1298)}
+          />
+
+          {/* Times */}
+          {[
+            secondTextRef,
+            thirdTextRef,
+            fourthTextRef,
+            fifthTextRef,
+            sixthTextRef,
+            seventhTextRef,
+            eightTextRef,
+          ].map((ref, i) => (
+            <text
+              key={i}
+              ref={ref}
+              x={
+                i === 0
+                  ? 130
+                  : i === 1
+                  ? 81
+                  : i === 2
+                  ? 41
+                  : i === 3
+                  ? 16
+                  : i === 4
+                  ? 41
+                  : i === 5
+                  ? 55
+                  : 55
+              }
+              y={scaledY([108, 235, 405, 575, 765, 1065, 1305][i])}
+              className="body-text opacity-0"
+              style={{ fill: "#ebebe8" }}
+            >
+              {expData[i].time}
+            </text>
+          ))}
         </svg>
 
+        {/* Divs — same as your original code */}
         {positions[0] && (
           <div
             ref={secondDivRef}
@@ -378,11 +345,10 @@ const Timeline = ({ expData }: TimelineProps) => {
             <p>{expData[0].description}</p>
           </div>
         )}
-
         {positions[1] && (
           <div
             ref={thirdDivRef}
-            className="absolute  body-text-3 text-center w-[60%] md:w-[50%]"
+            className="absolute body-text-3 text-center w-[60%] md:w-[50%]"
             style={{
               top: positions[1].top,
               left: positions[1].left,
@@ -394,11 +360,10 @@ const Timeline = ({ expData }: TimelineProps) => {
             <p>{expData[1].description}</p>
           </div>
         )}
-
         {positions[2] && (
           <div
             ref={fourthDivRef}
-            className="absolute  body-text-3 text-center w-[60%] md:w-[50%]"
+            className="absolute body-text-3 text-center w-[60%] md:w-[50%]"
             style={{
               top: positions[2].top,
               left: positions[2].left,
@@ -410,11 +375,10 @@ const Timeline = ({ expData }: TimelineProps) => {
             <p>{expData[2].description}</p>
           </div>
         )}
-
         {positions[3] && (
           <div
             ref={fifthDivRef}
-            className="absolute  body-text-3 text-center w-[60%] md:w-[50%]"
+            className="absolute body-text-3 text-center w-[60%] md:w-[50%]"
             style={{
               top: positions[3].top,
               left: positions[3].left,
@@ -426,7 +390,6 @@ const Timeline = ({ expData }: TimelineProps) => {
             <p>{expData[3].description}</p>
           </div>
         )}
-
         {positions[4] && (
           <div
             ref={sixthDivRef}
@@ -434,8 +397,8 @@ const Timeline = ({ expData }: TimelineProps) => {
             style={{
               top: positions[4].top,
               left: positions[4].left,
-              transform: `translate(10%, -${
-                (positions[4].top / svgHeight) * 100 - 5
+              transform: `translate(20%, -${
+                (positions[4].top / svgHeight) * 100
               }%)`,
             }}
           >
@@ -445,37 +408,51 @@ const Timeline = ({ expData }: TimelineProps) => {
             <p>{expData[4].description}</p>
           </div>
         )}
-
         {positions[5] && (
           <div
             ref={seventhDivRef}
-            className="absolute  body-text-3 text-center w-[55%] md:w-[50%]"
+            className="absolute body-text-3 text-center w-[55%] md:w-[50%]"
             style={{
               top: positions[5].top,
               left: positions[5].left,
               transform: `translate(10%, -${
-                (positions[5].top / svgHeight) * 100 - 15
+                (positions[5].top / svgHeight) * 100 - 25
               }%)`,
             }}
           >
-            <div className="flex flex-col gap-y-1 md:gap-y-6">
+            <div className="flex flex-col gap-y-1 md:gap-y-6 text-start">
               <h1 className="body-text-header font-semibold">
                 {expData[5].title}
               </h1>
-              <p>{expData[5].description}</p>
+              <p>{expData[5].description[0]}</p>
+              <div className="flex flex-col gap-y-1 md:gap-y-4">
+                <p className="text-stone-400">{expData[5].description[1]} :</p>
+                <p>● {expData[5].description[2]}</p>
+                <p>● {expData[5].description[3]}</p>
+                <p>● {expData[5].description[4]}</p>
+                <p>● {expData[5].description[5]}</p>
+                {expData[5]?.outerLinks?.[0] && (
+                  <OutsideLinksButton
+                    href={expData[5].outerLinks[0]}
+                    className="w-fit body-text-3 m-responsive-tb-small"
+                    projectCard={true}
+                  >
+                    {expData[5].description[6]}
+                  </OutsideLinksButton>
+                )}
+              </div>
             </div>
           </div>
         )}
-
         {positions[6] && (
           <div
             ref={eightDivRef}
-            className="absolute  body-text-3 text-center w-[60%] md:w-[50%]"
+            className="absolute body-text-3 text-center w-[60%] md:w-[50%]"
             style={{
               top: positions[6].top,
               left: positions[6].left,
-              transform: `translate(10%, -${
-                (positions[6].top / svgHeight) * 100 - 30
+              transform: `translate(20%, -${
+                (positions[6].top / svgHeight) * 100 - 45
               }%)`,
             }}
           >

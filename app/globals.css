@@ -253,12 +253,13 @@
     @apply text-sm md:text-base lg:text-lg xl:text-xl 3xl:text-3xl;
   }
 
+  /*  timeline text  */
   .body-text-3 {
-    @apply text-[9px] sm:text-xs md:text-xl xl:text-3xl 3xl:text-5xl font-light text-stone-300;
+    @apply text-xs md:text-xl xl:text-4xl 3xl:text-5xl font-light text-stone-300;
   }
 
   .body-text-header {
-    @apply text-[10px] sm:text-sm md:text-2xl xl:text-4xl 3xl:text-5xl text-stone-500;
+    @apply text-base md:text-2xl xl:text-5xl 3xl:text-5xl text-stone-500;
   }
 
   /* text ultils end*/

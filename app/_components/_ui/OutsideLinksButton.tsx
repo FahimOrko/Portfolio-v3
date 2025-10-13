@@ -71,7 +71,7 @@ export const OutsideLinksButton = ({
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className={`text-stone-300 ${className} shadow-lg p-responsive-lr p-responsive-tb-small-v2 bg-stone-800 rounded-full border-2 text-center`}
+        className={`text-stone-300 shadow-lg p-responsive-lr p-responsive-tb-small-v2 bg-stone-800 rounded-full border-2 text-center ${className}`}
       >
         {children}
       </Link>
