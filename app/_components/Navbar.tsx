@@ -7,7 +7,7 @@ interface NavbarProps {
 
 const Navbar = ({ socials }: NavbarProps) => {
   return (
-    <nav className="fixed bg-black/20 backdrop-blur-2xl z-50 flex justify-end w-full h-fit p-responsive gap-x-2 md:gap-x-4 overflow-hidden">
+    <nav className="fixed select-none  bg-black/20 backdrop-blur-2xl z-50 flex justify-end w-full h-fit p-responsive gap-x-2 md:gap-x-4 overflow-hidden">
       <OutsideLinksButton href={socials[0].href} isNav={true} className="">
         {socials[0].name}
       </OutsideLinksButton>

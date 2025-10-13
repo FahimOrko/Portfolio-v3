@@ -15,7 +15,7 @@ export default function Projects({
   return (
     <section
       id="projects"
-      className="relative min-h-screen overflow-hidden py-40 bg-primary-950"
+      className="relative select-none  min-h-screen overflow-hidden py-40 bg-primary-950"
     >
       <div className="flex flex-col w-full min-h-screen justify-center">
         {projects.map((project, idx) => {
