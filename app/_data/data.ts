@@ -251,10 +251,7 @@ I love turning ideas into clean, fast, and meaningful digital experiences, with 
       description: [
         "I started my first internship, and it was a great learning experience that showed me how real-world development differs from personal projects",
         "My main tasks included",
-        "Migrating core components from Vue.js to React with TypeScript",
-        "Building a web scraper with Slack integration",
-        "Testing workflows",
-        "Collaborating with the CTO to deliver reliable, scalable features",
+        "Migrating core components from Vue.js to React with TypeScript, Building a web scraper with Slack integration, Testing workflows, Collaborating with the CTO to deliver reliable, scalable features",
         "Learn more here",
       ],
       outerLinks: [

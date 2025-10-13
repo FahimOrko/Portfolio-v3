@@ -463,24 +463,21 @@ const Timeline = ({ expData }: TimelineProps) => {
               }%)`,
             }}
           >
-            <div className="flex flex-col gap-y-1 md:gap-y-6 text-start">
+            <div className="flex flex-col gap-y-1 md:gap-y-6 items-center">
               <h1 className="body-text-header font-semibold">
                 {expData[5].title}
               </h1>
               <p>{expData[5].description[0]}</p>
               <div className="flex flex-col gap-y-1 md:gap-y-4">
                 <p className="text-stone-400">{expData[5].description[1]} :</p>
-                <p>● {expData[5].description[2]}</p>
-                <p>● {expData[5].description[3]}</p>
-                <p>● {expData[5].description[4]}</p>
-                <p>● {expData[5].description[5]}</p>
+                <p>{expData[5].description[2]}</p>
                 {expData[5]?.outerLinks?.[0] && (
                   <OutsideLinksButton
                     href={expData[5].outerLinks[0]}
-                    className="w-fit body-text-3 m-responsive-tb-small"
+                    className="w-fit body-text-3 m-responsive-tb-small mx-auto"
                     projectCard={true}
                   >
-                    {expData[5].description[6]}
+                    {expData[5].description[3]}
                   </OutsideLinksButton>
                 )}
               </div>
