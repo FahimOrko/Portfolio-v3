@@ -181,7 +181,6 @@ export const ProjectCard = ({ project, font }: ProjectCardCardProps) => {
             )}
           </div>
           {/* images  */}
-
           <div className="flex flex-wrap gap-8 md:gap-16 items-center justify-center">
             {project.image?.map((href, idx) => {
               return (
@@ -199,6 +198,13 @@ export const ProjectCard = ({ project, font }: ProjectCardCardProps) => {
               );
             })}
           </div>
+
+          <button
+            onClick={toggleDescription}
+            className="mask-nothing-inside nav p-responsive-lr p-responsibe-tb glow-stone-text-dark text-stone-300 hover:text-stone-500 p-responsive-lr p-responsive-tb-small-v2 bg-stone-800 rounded-full border-stone-400 border-1 w-fit h-fit mx-auto duration-300 transition-all hover:scale-[110%] hover:translate-x-[4%] hover:translate-y-[4%] cursor-pointer"
+          >
+            X
+          </button>
         </div>
       </div>
     </div>

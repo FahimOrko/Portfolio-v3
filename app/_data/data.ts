@@ -157,13 +157,13 @@ I love turning ideas into clean, fast, and meaningful digital experiences, with 
       },
       image: [
         "/projects/blue-oasis/blue-oasis-01.jpg",
-        "/projects/blue-oasis/blue-oasis-02.jpg",
+        // "/projects/blue-oasis/blue-oasis-02.jpg",
         "/projects/blue-oasis/blue-oasis-03.jpg",
-        "/projects/blue-oasis/blue-oasis-04.jpg",
-        "/projects/blue-oasis/blue-oasis-05.jpg",
+        // "/projects/blue-oasis/blue-oasis-04.jpg",
+        // "/projects/blue-oasis/blue-oasis-05.jpg",
         "/projects/blue-oasis/blue-oasis-06.jpg",
         "/projects/blue-oasis/blue-oasis-07.jpg",
-        "/projects/blue-oasis/blue-oasis-08.jpg",
+        // "/projects/blue-oasis/blue-oasis-08.jpg",
       ],
     },
     {
@@ -191,7 +191,7 @@ I love turning ideas into clean, fast, and meaningful digital experiences, with 
       },
       image: [
         "/projects/track-finn/track-finn-01.jpg",
-        "/projects/track-finn/track-finn-02.jpg",
+        // "/projects/track-finn/track-finn-02.jpg",
         "/projects/track-finn/track-finn-03.jpg",
         "/projects/track-finn/track-finn-05.jpg",
         "/projects/track-finn/track-finn-04.jpg",
