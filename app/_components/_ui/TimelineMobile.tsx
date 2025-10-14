@@ -377,7 +377,7 @@ const TimelineMobile = ({ expData }: TimelineProps) => {
               top: positions[0].top,
               left: positions[0].left,
               transform: `translate(10%, -${
-                (positions[0].top / svgHeight) * 100 + 40
+                (positions[0].top / svgHeight) * 100 + 60
               }%)`,
             }}
           >
@@ -393,7 +393,7 @@ const TimelineMobile = ({ expData }: TimelineProps) => {
               top: positions[1].top,
               left: positions[1].left,
               transform: `translate(10%, -${
-                (positions[1].top / svgHeight) * 100 + 20
+                (positions[1].top / svgHeight) * 100 + 40
               }%)`,
             }}
           >
@@ -424,7 +424,7 @@ const TimelineMobile = ({ expData }: TimelineProps) => {
             style={{
               top: positions[3].top,
               left: positions[3].left,
-              transform: `translate(5%, -${
+              transform: `translate(10%, -${
                 (positions[3].top / svgHeight) * 100 + 40
               }%)`,
             }}
@@ -467,9 +467,9 @@ const TimelineMobile = ({ expData }: TimelineProps) => {
               {expData[5]?.outerLinks?.[0] && (
                 <Link
                   href={expData[5].outerLinks[0]}
-                  className="w-fit m-responsive-tb-small rounded-md text-xs  text-accent-500/70"
+                  className="w-fit h-fit m-responsive-tb-small rounded-md text-xs text-stone-400 underline"
                 >
-                  {expData[5].description[6]}
+                  {expData[5].description[3]}
                 </Link>
               )}
             </div>
@@ -484,7 +484,7 @@ const TimelineMobile = ({ expData }: TimelineProps) => {
               top: positions[6].top,
               left: positions[6].left,
               transform: `translate(10%, -${
-                (positions[6].top / svgHeight) * 100 - 55
+                (positions[6].top / svgHeight) * 100 - 50
               }%)`,
             }}
           >
