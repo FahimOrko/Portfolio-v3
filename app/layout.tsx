@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     siteName: "Fahim Orko Portfolio",
     images: [
       {
-        url: "/profile-pic-footer.svg", // Replace with your actual OG image
+        url: "/profile-pic-footer.svg",
         width: 1200,
         height: 630,
         alt: "Fahim Abrar Orko Portfolio Preview",
@@ -67,7 +67,6 @@ export const metadata: Metadata = {
     title: "Fahim Abrar Orko | Full Stack Developer Portfolio",
     description:
       "Hi, I'm Fahim Orko — a full-stack developer passionate about building fast, clean, and intuitive web experiences.",
-    creator: "https://www.linkedin.com/in/fahim-abrar-orko-2a211524a/",
     images: ["/profile-pic-footer.svg"],
   },
   metadataBase: new URL("https://portfolio-v3-two-peach.vercel.app"),
@@ -75,6 +74,7 @@ export const metadata: Metadata = {
     canonical: "https://portfolio-v3-two-peach.vercel.app/",
   },
 };
+
 // METADATA End
 
 export default function RootLayout({
