@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     siteName: "Fahim Orko Portfolio",
     images: [
       {
-        url: "/profile-pic-footer.svg",
+        url: "/home.jpg",
         width: 1200,
         height: 630,
         alt: "Fahim Abrar Orko Portfolio Preview",
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     title: "Fahim Abrar Orko | Full Stack Developer Portfolio",
     description:
       "Hi, I'm Fahim Orko — a full-stack developer passionate about building fast, clean, and intuitive web experiences.",
-    images: ["/home.jpg"], // ✅ use home.jpg for Twitter preview
+    images: ["/home.jpg"],
   },
   metadataBase: new URL("https://portfolio-v3-two-peach.vercel.app"),
   alternates: {
