@@ -67,14 +67,13 @@ export const metadata: Metadata = {
     title: "Fahim Abrar Orko | Full Stack Developer Portfolio",
     description:
       "Hi, I'm Fahim Orko — a full-stack developer passionate about building fast, clean, and intuitive web experiences.",
-    images: ["/profile-pic-footer.svg"],
+    images: ["/home.jpg"], // ✅ use home.jpg for Twitter preview
   },
   metadataBase: new URL("https://portfolio-v3-two-peach.vercel.app"),
   alternates: {
     canonical: "https://portfolio-v3-two-peach.vercel.app/",
   },
 };
-
 // METADATA End
 
 export default function RootLayout({
