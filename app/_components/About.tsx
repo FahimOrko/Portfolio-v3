@@ -213,13 +213,22 @@ export default function About({ aboutData }: AboutProps) {
           >
             <p>
               user experiences in the{" "}
-              <span className="text-stone-500 font-semibold">Front-End.</span> I
-              love taking ideas from concept turning them into reality & build
-              interfaces that not only work well but feel{" "}
+              <span className="text-stone-500 font-semibold relative">
+                Front-End{" "}
+                <span className="text-sm md:text-lg absolute right-0 top-0 -translate-y-[50%] translate-x-[20%]">
+                  (till now)
+                </span>
+              </span>
+              {". "}I love taking ideas from concept turning them into reality &
+              build interfaces that not only work well but feel{" "}
               <span className="text-stone-500 font-semibold">smooth,</span>{" "}
               <span className="text-stone-500 font-semibold">fast</span> and{" "}
               <span className="text-stone-500 font-semibold">meaningful </span>
-              to users
+              to users. Though lately, my focus has been shifting toward{" "}
+              <span className="text-stone-500 font-semibold">
+                Backend Development
+              </span>
+              , where I'm working closer to the system’s core.
             </p>
           </TextReveal>
         </div>
